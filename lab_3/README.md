@@ -1,6 +1,6 @@
-# ЛР 3. Ansible + Caddy — отчёт
+# Отчет по лабораторной работе №3 по курсу «Администрирование компьютерных сетей»
 
-**Студенты:**
+**Выполнили:**
 - Ремнева Алиса (K3360)
 - Кармазин Арсений (K3361)
 - Маслов Иван (K3362)
@@ -8,7 +8,7 @@
 - Толкачев Тимур (K3361)
 
 \
-**Выбранный вариант задания:** **2.b** — вся работа выполняется на удалённом сервере `yippe.hs.vc` (IP `31.77.146.182`), а не на локальной машине.
+**Выбранный вариант задания:** **2.b** - вся работа выполняется на удалённом сервере `yippe.hs.vc` (IP `31.77.146.182`), а не на локальной машине.
 
 ---
 
@@ -29,7 +29,7 @@ $ source .venv/bin/activate.fish
 $ pip install ansible
 ```
 
-Установился `ansible-core 2.21`, интерпретатор — `python3.14` из venv.
+Установился `ansible-core 2.21`, интерпретатор - `python3.14` из venv.
 
 ![ansible_install_1.png](assets/ansible_install_1.png)
 
@@ -37,7 +37,7 @@ $ pip install ansible
 
 ### 1.2. Конфигурация: `ansible.cfg` и `inventory/hosts`
 
-Рабочая директория — `~/AdmCompNet-II`. В ней созданы базовый конфиг и папка инвентаря:
+Рабочая директория - `~/AdmCompNet-II`. В ней созданы базовый конфиг и папка инвентаря:
 
 ```
 $ mkdir inventory
@@ -56,7 +56,7 @@ inventory             = inventory/hosts
 local_server      ansible_host=localhost
 ```
 
-`host_key_checking = false` — чтобы Ansible не спрашивал подтверждение отпечатка ключа при первом SSH-подключении; `inventory = inventory/hosts` — чтобы рабочая директория и путь к инвентарю были едиными для всех команд и playbook'ов.
+`host_key_checking = false` - чтобы Ansible не спрашивал подтверждение отпечатка ключа при первом SSH-подключении; `inventory = inventory/hosts` - чтобы рабочая директория и путь к инвентарю были едиными для всех команд и playbook'ов.
 
 ### 1.3. Проверка связи с «клиентом»
 
@@ -65,7 +65,7 @@ $ ansible my_servers -m ping -c local
 $ ansible my_servers -m setup -c local
 ```
 
-Ключ `-c local` обязателен для локальных хостов — без него Ansible по умолчанию пытается подключиться по SSH.
+Ключ `-c local` обязателен для локальных хостов - без него Ansible по умолчанию пытается подключиться по SSH.
 
 ![ansible_servers_ping_local.png](assets/ansible_servers_ping_local.png)
 
@@ -132,7 +132,7 @@ roles/
 
 ### 2.2. Описание шагов в `roles/caddy_deploy/tasks/main.yml`
 
-Задачи в роли — это, по сути, несколько `ansible -m *` подряд:
+Задачи в роли - это, по сути, несколько `ansible -m *` подряд:
 
 ![ansible_caddy_deploy_main_task.png](assets/ansible_caddy_deploy_main_task.png)
 
@@ -201,7 +201,7 @@ roles/
 
 ### 2.4. Файл плейбука `caddy-deploy.yml`
 
-Создаётся в корне рабочей директории — на одном уровне с `ansible.cfg`, `inventory` и `roles`:
+Создаётся в корне рабочей директории - на одном уровне с `ansible.cfg`, `inventory` и `roles`:
 
 ![ansible_caddy_deploy_script.png](assets/ansible_caddy_deploy_script.png)
 
@@ -224,7 +224,7 @@ $ ansible-playbook caddy-deploy.yml
 
 ![ansible_caddy_deploy_script_success.png](assets/ansible_caddy_deploy_script_success.png)
 
-Проверка — веб-сервер поднялся, отдаёт стандартную страницу Caddy:
+Проверка - веб-сервер поднялся, отдаёт стандартную страницу Caddy:
 
 ![ansible_caddy_deploy_script_success_proof_local.png](assets/ansible_caddy_deploy_script_success_proof_local.png)
 
@@ -234,7 +234,7 @@ $ ansible-playbook caddy-deploy.yml
 
 ### 3.1. Домен
 
-Для сервера `yippe.hs.vc` уже выдан домен, его A/AAAA-записи указывают на публичный IP машины `31.77.146.182`, поэтому отдельный домен на duckdns.org не регистрировался — `yippe.hs.vc` используется как полноценное доменное имя для Caddy и для получения TLS-сертификата Let's Encrypt (см. раздел «Задание 2.b»).
+Для сервера `yippe.hs.vc` уже выдан домен, его A/AAAA-записи указывают на публичный IP машины `31.77.146.182`, поэтому отдельный домен на duckdns.org не регистрировался - `yippe.hs.vc` используется как полноценное доменное имя для Caddy и для получения TLS-сертификата Let's Encrypt (см. раздел «Задание 2.b»).
 
 ### 3.2. Шаблон `roles/caddy_deploy/templates/Caddyfile.j2`
 
@@ -292,7 +292,7 @@ log:                       # Можно поиграться со значени
 
 ## Задание 1. Перевод примера с ad-hoc команд на формат playbook
 
-Требуется: создание файла → изменение содержимого → удаление файла, всё в одном `.yml` (без разделения на `tasks`/`vars`).
+Требуется: создание файла > изменение содержимого > удаление файла, всё в одном `.yml` (без разделения на `tasks`/`vars`).
 
 ![ansible_file_creation_and_removal.png](assets/ansible_file_creation_and_removal.png)
 
@@ -314,7 +314,7 @@ local_server      ansible_host=localhost
 yippe             ansible_host=31.77.146.182 ansible_user=<user>
 ```
 
-Для удалённого хоста ключ `-c local` **не нужен** — Ansible сам выбирает SSH-транспорт.
+Для удалённого хоста ключ `-c local` **не нужен** - Ansible сам выбирает SSH-транспорт.
 
 ### 2.b.2. Проверка связи с удалённым сервером
 
@@ -335,13 +335,13 @@ yippe | SUCCESS => {
 $ ansible my_servers -m setup
 ```
 
-Сервер ответил, отдача фактов с реального узла: публичный IP `31.77.146.182`, `apparmor: enabled` (в отличие от WSL-машины, где он был `disabled`) — значит это именно удалённая ВМ, а не localhost.
+Сервер ответил, отдача фактов с реального узла: публичный IP `31.77.146.182`, `apparmor: enabled` (в отличие от WSL-машины, где он был `disabled`) - значит это именно удалённая ВМ, а не localhost.
 
 ![ansible_servers_setup.png](assets/ansible_servers_setup.png)
 
 ### 2.b.3. Установка Caddy на удалённый сервер
 
-Тот же плейбук и та же роль применяются к удалённому хосту — меняется только транспорт подключения:
+Тот же плейбук и та же роль применяются к удалённому хосту - меняется только транспорт подключения:
 
 ```yaml
 ---
@@ -365,7 +365,7 @@ $ ansible-playbook caddy-deploy.yml
 ## Выводы
 
 1. Ansible развёрнут в изолированном venv, настроен через `ansible.cfg` и `inventory/hosts`; ad-hoc команды (`ping`, `setup`, `shell`, `file`) отработали корректно.
-2. Установка Caddy автоматизирована через playbook с ролью `caddy_deploy` (init → tasks → vars → templates): шаги предустановки, добавление GPG-ключа и репозитория cloudsmith, установка пакета, генерация `Caddyfile` из Jinja2-шаблона и reload сервиса.
+2. Установка Caddy автоматизирована через playbook с ролью `caddy_deploy` (init > tasks > vars > templates): шаги предустановки, добавление GPG-ключа и репозитория cloudsmith, установка пакета, генерация `Caddyfile` из Jinja2-шаблона и reload сервиса.
 3. Код из ТЗ пришлось адаптировать: `apt_key`/`apt_repository` deprecated в `ansible-core 2.21`, поэтому переход на схему `get_url` + `gpg --dearmor` из официальной документации Caddy.
-4. Домен `yippe.hs.vc` (A/AAAA → `31.77.146.182`) использован вместо duckdns.org, так как уже указывает на выданный IP; Caddy автоматически получил TLS-сертификат и поднял сайт по HTTPS.
+4. Домен `yippe.hs.vc` (A/AAAA > `31.77.146.182`) использован вместо duckdns.org, так как уже указывает на выданный IP; Caddy автоматически получил TLS-сертификат и поднял сайт по HTTPS.
 5. По заданию 2.b вся работа выполнена на удалённом сервере: Ansible подключается по SSH, инвентарь содержит реальный хост, Caddy развёрнут и работает именно там.
